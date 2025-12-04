@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE aptech [
+
+<!ELEMENT aptech (student*)>
+    <!ELEMENT student (name+,email?,age*,city*,(phone | contact) )>
+    <!ELEMENT name (#PCDATA)>
+    <!ELEMENT email (#PCDATA)>
+    <!ELEMENT age (#PCDATA)>
+    <!ELEMENT city (#PCDATA)>
+    <!ELEMENT phone (#PCDATA)>
+    <!ELEMENT contact (#PCDATA)>
+    
+
+]>
+<aptech>
+    <student>
+
+        <name>ali</name>
+        <email>ali@gmail.com</email>
+        <age>30</age>
+        <city>karachi</city>
+        <phone>3784682149</phone>
+    </student>
+
+        <student>
+        <name>zain</name>
+        <email>zain@gmail.com</email>
+        <age>20</age>
+        <city>lahore</city>
+        <phone>6474882149</phone>
+    </student>
+</aptech>

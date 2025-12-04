@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xml xmlns:c="https://xmlnamespacecpism.com" xmlns:d="https://xmlnamespacedism.com">
+    <student>
+        <c:name>ali</c:name>
+        <c:email>ali@gmail.com</c:email>
+        <c:AGE>20</c:AGE>
+        <c:adress>karachi</c:adress>
+        <c:cource>cpism</c:cource>
+    </student>
+    <student>
+        <d:name>zain</d:name>
+        <d:email>Zain@gmail.com</d:email>
+        <d:AGE>10</d:AGE>
+        <d:adress>lahore</d:adress>
+        <d:adress>dism</d:adress>
+    </student> 
+    <student>
+        <c:name>ayan</c:name>
+        <c:email>ayan@gmail.com</c:email>
+        <c:AGE>25</c:AGE>
+        <c:adress></c:adress>
+        <c:cource>cpism</c:cource>
+    </student>
+
+</xml>

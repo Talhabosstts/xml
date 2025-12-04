@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE aptech SYSTEM "external.dtd" [
+
+
+
+    <!ENTITY a  "Talha ">
+    <!ENTITY b  "aptech pakistan">
+    
+
+]>
+<aptech>
+    
+        <student id="abc">
+        <name>&a;</name>
+        <email>ali@gmail.com</email>
+        <age>30</age>
+        <city>karachi</city>
+        <phone>3784682149</phone>
+    </student>
+
+      
+            <student id="abc">
+        <name>zain</name>
+        <email>&b;</email>
+        <age>20</age>
+        <city>lahore</city>
+        <phone>6474882149</phone>
+    </student>
+</aptech>

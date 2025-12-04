@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?xml-stylesheet href="table.xsl" type="text/xsl"?>
+
+<aptech>
+
+    <student>
+        <Name>zaid</Name>
+        <Email>zaid@gmail.com</Email>
+        <Age>17</Age>
+        <City>karachi</City>
+        <image>images/1.jpg</image>
+    </student>
+
+    <student>
+        <Name>faizan</Name>
+        <Email>faizan@gmail.com</Email>
+        <Age>18</Age>
+        <City>lahore</City>
+        <image>images/2.jpg</image>
+    </student>
+    <student>
+        <Name>ali</Name>
+        <Email>ali@gmail.com</Email>
+        <Age>19</Age>
+        <City>islamabad</City>
+        <image>images/3.jpg</image>
+    </student>
+    <student>
+        <Name>asad</Name>
+        <Email>asad@gmail.com</Email>
+        <Age>15</Age>
+        <City>karachi</City>
+        <image>images/4.jpg</image>
+    </student>
+</aptech>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Advanced Quiz App</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #5a3fdb, #6f93f6);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 95%;
+    max-width: 480px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: fadeIn .5s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+h1, h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    border: none;
+    background: #5a3fdb;
+    color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn:hover {
+    background: #402bb7;
+}
+
+.answer {
+    padding: 12px;
+    margin: 10px 0;
+    background: #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.answer:hover {
+    background: #ddd;
+}
+
+.correct {
+    background: #4caf50 !important;
+    color: white;
+}
+
+.wrong {
+    background: #e53935 !important;
+    color: white;
+}
+
+#progress {
+    height: 8px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0%;
+    background: #5a3fdb;
+    transition: width .4s;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- Home Screen -->
+    <div id="home" class="screen active">
+        <h1>Quiz Challenge</h1>
+        <button id="startBtn" class="btn">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz" class="screen">
+        <div class="question-header">
+            <h2 id="questionText"></h2>
+            <div id="progress">
+                <div id="progressFill"></div>
+            </div>
+        </div>
+
+        <div id="answers"></div>
+        <button id="nextBtn" class="btn" disabled>Next</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result" class="screen">
+        <h1>Your Score</h1>
+        <p id="scoreText"></p>
+        <button id="restartBtn" class="btn">Play Again</button>
+    </div>
+
+</div>
+
+<script>
+const startBtn = document.getElementById("startBtn");
+const nextBtn = document.getElementById("nextBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+const homeScreen = document.getElementById("home");
+const quizScreen = document.getElementById("quiz");
+const resultScreen = document.getElementById("result");
+
+const questionText = document.getElementById("questionText");
+const answersBox = document.getElementById("answers");
+const scoreText = document.getElementById("scoreText");
+const progressFill = document.getElementById("progressFill");
+
+let questions = [
+    {
+        q: "Which language runs in a web browser?",
+        answers: ["Java", "C", "Python", "JavaScript"],
+        correct: 3
+    },
+    {
+        q: "What does CSS stand for?",
+        answers: ["Cascading Style Sheets", "Computer Style Sheets", "Colorful Style Sheets", "Creative Style Sheets"],
+        correct: 0
+    },
+    {
+        q: "Inside which HTML element do we put JavaScript?",
+        answers: ["<js>", "<javascript>", "<script>", "<code>"],
+        correct: 2
+    }
+];
+
+let index = 0;
+let score = 0;
+
+function show(screen) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    screen.classList.add("active");
+}
+
+startBtn.onclick = () => {
+    index = 0;
+    score = 0;
+    show(quizScreen);
+    loadQuestion();
+};
+
+nextBtn.onclick = () => {
+    index++;
+    if (index === questions.length) {
+        show(resultScreen);
+        scoreText.textContent = `${score} / ${questions.length}`;
+    } else {
+        loadQuestion();
+    }
+};
+
+restartBtn.onclick = () => show(homeScreen);
+
+function loadQuestion() {
+    nextBtn.disabled = true;
+
+    let q = questions[index];
+    questionText.textContent = q.q;
+    answersBox.innerHTML = "";
+
+    q.answers.forEach((answer, i) => {
+        let btn = document.createElement("div");
+        btn.className = "answer";
+        btn.textContent = answer;
+        btn.onclick = () => selectAnswer(btn, i);
+        answersBox.appendChild(btn);
+    });
+
+    progressFill.style.width = ((index + 1) / questions.length) * 100 + "%";
+}
+
+function selectAnswer(btn, i) {
+    let q = questions[index];
+
+    if (i === q.correct) {
+        btn.classList.add("correct");
+        score++;
+    } else {
+        btn.classList.add("wrong");
+    }
+
+    document.querySelectorAll(".answer").forEach(b => {
+        b.style.pointerEvents = "none";
+        if (q.answers.indexOf(b.textContent) === q.correct) {
+            b.classList.add("correct");
+        }
+    });
+
+    nextBtn.disabled = false;
+}
+</script>
+
+</body>
+</html>
